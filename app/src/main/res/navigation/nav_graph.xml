@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mainView">
+
+    <fragment
+        android:id="@+id/mainView"
+        android:name="com.example.georunner.MainView"
+        android:label="@string/main_view_name" >
+        <action
+            android:id="@+id/action_mainView_to_modulCreateTrack"
+            app:destination="@id/modulCreateTrack" />
+        <action
+            android:id="@+id/action_mainView_to_modulRunTrack"
+            app:destination="@id/modulRunTrack" />
+        <action
+            android:id="@+id/action_mainView_to_modulFinishedTrack"
+            app:destination="@id/modulFinishedTrack" />
+        <action
+            android:id="@+id/action_mainView_to_modulMulti"
+            app:destination="@id/modulMulti" />
+    </fragment>
+    <fragment
+        android:id="@+id/modulCreateTrack"
+        android:name="com.example.georunner.view.ModulCreateTrack"
+        android:label="@string/module_create_name" >
+        <action
+            android:id="@+id/action_modulCreateTrack_to_modulCreateTrackSave"
+            app:destination="@id/modulCreateTrackSave" />
+    </fragment>
+    <fragment
+        android:id="@+id/modulCreateTrackSave"
+        android:name="com.example.georunner.view.ModulCreateTrackSave"
+        android:label="@string/module_create_save_name" >
+        <action
+            android:id="@+id/action_modulCreateTrackSave_to_mainView"
+            app:destination="@id/mainView" />
+    </fragment>
+    <fragment
+        android:id="@+id/modulRunTrack"
+        android:name="com.example.georunner.view.ModulRunTrack"
+        android:label="@string/module_run_name" >
+        <action
+            android:id="@+id/action_modulRunTrack_to_modulRunTrackSave"
+            app:destination="@id/modulRunTrackSave" />
+    </fragment>
+    <fragment
+        android:id="@+id/modulRunTrackSave"
+        android:name="com.example.georunner.view.ModulRunTrackSave"
+        android:label="@string/module_run_save_name" >
+        <action
+            android:id="@+id/action_modulRunTrackSave_to_mainView"
+            app:destination="@id/mainView" />
+        <action
+            android:id="@+id/action_modulRunTrackSave_to_showMapFragment"
+            app:destination="@id/showMapFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/modulFinishedTrack"
+        android:name="com.example.georunner.view.ModulFinishedTrack"
+        android:label="@string/module_finished_name" >
+        <action
+            android:id="@+id/action_modulFinishedTrack_to_showMapFragment"
+            app:destination="@id/showMapFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/showMapFragment"
+        android:name="com.example.georunner.view.ShowMapFragment"
+        android:label="@string/module_show_map_name" />
+    <fragment
+        android:id="@+id/modulMulti"
+        android:name="com.example.georunner.view.ModulMulti"
+        android:label="@string/module_multi_name" >
+        <action
+            android:id="@+id/action_modulMulti_to_mainView"
+            app:destination="@id/mainView" />
+    </fragment>
+</navigation>
